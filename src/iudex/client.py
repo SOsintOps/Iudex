@@ -32,6 +32,15 @@ from .query import codifica_corpo
 log = logging.getLogger("iudex.rete")
 
 
+def descrivi_errore_di_rete(exc: httpx.TransportError) -> str:
+    """Il motivo di un errore di rete, mai vuoto: httpx lascia vuoto il testo di molti errori
+    (per esempio un tempo scaduto), e il messaggio diventava «errore di rete: » senza motivo."""
+    testo = str(exc).strip()
+    if isinstance(exc, httpx.TimeoutException):
+        return f"tempo scaduto ({type(exc).__name__}{': ' + testo if testo else ''})"
+    return testo or type(exc).__name__
+
+
 class ErroreRemoto(Exception):
     """Errore nel dialogo con il server della Corte."""
 
@@ -195,10 +204,11 @@ class ClientSentenzeWeb:
                 )
             except httpx.TransportError as exc:
                 durata = int((time.monotonic() - inizio) * 1000)
-                self.stat.registro.append(VoceRegistro(time.time(), tipo, None, durata, str(exc)))
-                log.warning("%s %s: errore di rete (%s)", metodo, tipo, exc)
+                motivo = descrivi_errore_di_rete(exc)
+                self.stat.registro.append(VoceRegistro(time.time(), tipo, None, durata, motivo))
+                log.warning("%s %s: errore di rete (%s)", metodo, tipo, motivo)
                 if tentativi >= 2:
-                    raise ErroreRemoto(f"errore di rete: {exc}") from exc
+                    raise ErroreRemoto(f"errore di rete: {motivo}") from exc
                 await asyncio.sleep(5)
                 continue
             durata = int((time.monotonic() - inizio) * 1000)

@@ -532,6 +532,27 @@ def test_apertura_fallita_non_e_una_consultazione(client):
     assert r["consultazione"]["volte"] == 1 and archivio.conta_diario() == 1
 
 
+def test_errore_di_rete_senza_testo_dice_il_tipo(client):
+    # Un tempo scaduto di httpx non ha testo: il messaggio era «errore di rete: » senza motivo.
+    c, mock = client
+    doc = _doc(41)
+    mock.post(URL_SOLR).mock(side_effect=httpx.ReadTimeout(""))
+    r = c.get(f"/api/sentenza/{doc['id']}", params={"da": "testo=x"}, headers=H)
+    assert r.status_code == 502
+    assert "errore di rete: tempo scaduto (ReadTimeout)" in r.text
+
+
+def test_descrizione_degli_errori_di_rete():
+    from iudex.client import descrivi_errore_di_rete
+
+    assert descrivi_errore_di_rete(httpx.ConnectTimeout("")) == "tempo scaduto (ConnectTimeout)"
+    assert (
+        descrivi_errore_di_rete(httpx.ReadTimeout("lento")) == "tempo scaduto (ReadTimeout: lento)"
+    )
+    assert descrivi_errore_di_rete(httpx.ConnectError("rifiutata")) == "rifiutata"
+    assert descrivi_errore_di_rete(httpx.RemoteProtocolError("")) == "RemoteProtocolError"
+
+
 PDF_FINTO = b"%PDF-1.7\n% sentenza di prova\n%%EOF\n"
 
 

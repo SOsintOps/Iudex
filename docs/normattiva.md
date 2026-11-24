@@ -57,8 +57,9 @@ dell'uomo (CEDU): per tali fonti l'endpoint `/api/norma` restituisce lo stato HT
 contenuto testuale viene inserito nella pagina esclusivamente come testo puro, mai come codice
 HTML eseguibile.
 
-**Connessione tramite VPN.** Come il server della Corte, anche i server di Normattiva non
-rispondono agli indirizzi di uscita delle VPN commerciali: chi utilizza una VPN deve includere
+**Connessione tramite VPN.** I server di Normattiva possono non rispondere agli indirizzi di
+uscita delle VPN commerciali (con le uscite italiane non sono stati provati): chi utilizza una
+VPN e non riceve il testo delle norme deve includere
 nello *split tunneling* per indirizzo IP anche `147.78.212.26` (`api.normattiva.it`) e
 `147.78.212.12` (`www.normattiva.it`), oltre a `81.126.56.168` (`www.italgiure.giustizia.it`).
 Vedi [Installazione — Da dietro una VPN](installazione.md#da-dietro-una-vpn).

@@ -274,14 +274,17 @@ verifica crittografica dei certificati, Iudex include il certificato intermedio 
 
 ## Da dietro una VPN
 
-Sia il server della Corte Suprema di Cassazione sia i server di Normattiva non rispondono alle
-connessioni provenienti dagli indirizzi IP di uscita dei principali fornitori di VPN
-commerciali: il tentativo di connessione TCP sulla porta 443 va in scadenza (*timeout*) senza
-risposta, e Iudex segnala «errore di rete» (o l'indisponibilità di Normattiva). Non si tratta di
-un malfunzionamento di Iudex né di un blocco dovuto alla frequenza delle interrogazioni: il
-medesimo comportamento si riscontra accedendo ai portali dal browser.
+Il server della Corte Suprema di Cassazione risponde alle connessioni che escono da server VPN
+situati in Italia (le uscite italiane di Proton VPN funzionano), mentre può non rispondere a
+quelle che escono da server VPN all'estero: il tentativo di connessione TCP sulla porta 443 va in
+scadenza (*timeout*) senza risposta, e Iudex segnala «errore di rete: tempo scaduto». Non si
+tratta di un malfunzionamento di Iudex né di un blocco dovuto alla frequenza delle
+interrogazioni: il medesimo comportamento si riscontra accedendo al portale dal browser. Per i
+server di Normattiva le uscite italiane non sono state provate; il loro mancato funzionamento si
+manifesta come indisponibilità di Normattiva.
 
-La soluzione consiste nell'escludere dal tunnel VPN (*split tunneling*) gli **indirizzi IP**
+Il primo rimedio è scegliere un server della VPN in Italia. In alternativa, o se Normattiva non
+risponde, la soluzione consiste nell'escludere dal tunnel VPN (*split tunneling*) gli **indirizzi IP**
 delle fonti istituzionali:
 
 | Servizio | Dominio | Indirizzo IP da escludere (*split tunneling*) |

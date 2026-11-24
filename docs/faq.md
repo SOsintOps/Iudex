@@ -31,6 +31,7 @@ La stessa pagina è nell'app, nel menu **Help → Domande frequenti**.
 * [Dove sono salvati cronologia, preferiti e cache?](#dove-sono-salvati-cronologia-preferiti-e-cache)
 * [Iudex salva le mie ricerche?](#iudex-salva-le-mie-ricerche)
 * [Posso portare lo storico su un altro computer?](#posso-portare-lo-storico-su-un-altro-computer)
+* [Sono passato dai sorgenti al pacchetto .deb: dove sono i miei dati?](#sono-passato-dai-sorgenti-al-pacchetto-deb-dove-sono-i-miei-dati)
 * [Dove sono i PDF?](#dove-sono-i-pdf)
 * [Come cancello tutto?](#come-cancello-tutto)
 * [Posso cambiare la larghezza delle colonne?](#posso-cambiare-la-larghezza-delle-colonne)
@@ -38,6 +39,7 @@ La stessa pagina è nell'app, nel menu **Help → Domande frequenti**.
 * ["Il server ha rifiutato la richiesta (HTTP 403 o 429)"](#il-server-ha-rifiutato-la-richiesta-http-403-o-429)
 * ["Errore di rete" o "certificate verify failed"](#errore-di-rete-o-certificate-verify-failed)
 * ["Errore di rete" con la VPN attiva](#errore-di-rete-con-la-vpn-attiva)
+* ["Errore di rete" dall'estero o dalla rete mobile, senza VPN](#errore-di-rete-dallestero-o-dalla-rete-mobile-senza-vpn)
 * [Nel browser compare "Iudex si usa dalla sua finestra"](#nel-browser-compare-iudex-si-usa-dalla-sua-finestra)
 * ["Ricerca non riuscita: richiesta non proveniente dall'interfaccia di Iudex"](#ricerca-non-riuscita-richiesta-non-proveniente-dallinterfaccia-di-iudex)
 * [La finestra si apre ma la ricerca non risponde](#la-finestra-si-apre-ma-la-ricerca-non-risponde)
@@ -247,6 +249,21 @@ Sì: esporta il pacchetto ZIP dalla Cronologia e importalo nell'altro Iudex (Imp
 *Importa uno storico*). L'importazione unisce senza duplicati, anche più volte e da più
 computer; accetta anche il JSONL o una copia del database.
 
+### Sono passato dai sorgenti al pacchetto .deb: dove sono i miei dati?
+
+Nella cartella vecchia: le due installazioni usano cartelle dei dati diverse. Dai sorgenti Iudex
+tiene i dati in `dati/`, accanto ai sorgenti; il pacchetto `.deb` (come l'AppImage) li tiene in
+`~/.local/share/iudex` (o in `$XDG_DATA_HOME/iudex`). Per questo il `.deb` parte con lo storico
+vuoto. Per portare i dati:
+
+- prima del primo avvio del `.deb`, a Iudex chiuso, copia tutta la cartella:
+  `mkdir -p ~/.local/share/iudex && cp -a dati/. ~/.local/share/iudex/`;
+- se il `.deb` è già partito, importa il database vecchio (`dati/iudex.sqlite`) da Impostazioni,
+  *Importa uno storico*: l'importazione unisce senza duplicati;
+- oppure avvia il `.deb` con la variabile `IUDEX_DATI` che punta alla cartella vecchia.
+
+Lo stesso vale su Windows fra i sorgenti e l'installer, che usa `%APPDATA%\Iudex`.
+
 ### Dove sono i PDF?
 
 Nella cartella scelta nell'installer o nelle Impostazioni (la scheda Stato la mostra), uno per
@@ -292,8 +309,12 @@ messaggio compare, reinstalla o apri una segnalazione.
 
 ### "Errore di rete" con la VPN attiva
 
-I server della Corte e di Normattiva non rispondono agli indirizzi di uscita delle VPN
-commerciali (il collegamento resta senza risposta). Configura l'esclusione per IP della VPN
+Dipende dal server di uscita della VPN. Il server della Corte risponde dalle uscite in Italia
+(le uscite italiane di Proton VPN funzionano); da un'uscita fuori dall'Italia può non rispondere:
+il collegamento resta senza risposta e Iudex segnala «errore di rete: tempo scaduto». Non dipende
+da Iudex: succede anche aprendo il sito nel browser. Rimedio: scegli un server della VPN in
+Italia. Per Normattiva le uscite italiane non sono state provate: se il testo delle norme non
+arriva, o se non puoi scegliere un'uscita italiana, configura l'esclusione per IP della VPN
 (*split tunneling*) per:
 - `81.126.56.168` (`www.italgiure.giustizia.it`, Corte di Cassazione: ricerche e PDF);
 - `147.78.212.26` (`api.normattiva.it`, API Open Data di Normattiva per il testo delle norme);
@@ -301,6 +322,13 @@ commerciali (il collegamento resta senza risposta). Configura l'esclusione per I
 
 oppure escludi direttamente dal tunnel l'eseguibile di Iudex. I dettagli sono in
 [installazione.md](installazione.md#da-dietro-una-vpn), sezione «Da dietro una VPN».
+
+### "Errore di rete" dall'estero o dalla rete mobile, senza VPN
+
+Il server della Corte può non rispondere ai collegamenti che arrivano da fuori Italia, e anche da
+alcune reti mobili: Iudex segnala «errore di rete: tempo scaduto». Serve un'uscita italiana: una
+VPN con un server in Italia (le uscite italiane di Proton VPN funzionano) o un'altra rete, per
+esempio quella di casa o dell'ufficio.
 
 ### Nel browser compare "Iudex si usa dalla sua finestra"
 

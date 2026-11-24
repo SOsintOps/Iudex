@@ -2,6 +2,16 @@
 
 ## Da rilasciare
 
+### Errori di rete con il motivo, FAQ sulle VPN e sui dati del .deb
+- **Correzione**: un errore di rete senza testo (per esempio un tempo scaduto) dava il messaggio
+  «errore di rete: » senza motivo. Ora il messaggio dice sempre il tipo: «errore di rete: tempo
+  scaduto (ReadTimeout)».
+- FAQ corretta: il server della Corte risponde dalle uscite VPN in Italia (provate quelle di
+  Proton VPN); può non rispondere da un'uscita all'estero. Prima la FAQ diceva che non risponde
+  alle VPN commerciali. Stessa correzione in installazione e nella pagina su Normattiva.
+- FAQ nuove: «errore di rete» dall'estero o dalla rete mobile senza VPN; dove sono i dati dopo il
+  passaggio dai sorgenti al pacchetto `.deb`, e come portarli.
+
 ### Correzione dei testi (modulo comune)
 - Modulo nuovo `iudex.correzione`: corregge con regole fisse, senza modelli, i difetti di forma dei
   testi delle sentenze (spazi dentro le parole, sillabazione di fine riga, date incollate,
